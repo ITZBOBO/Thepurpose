@@ -1,0 +1,82 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Lora", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-navy-950: #091538;
+  --color-navy-900: #0D1F52;
+  --color-navy-800: #152B6B;
+  --color-navy-700: #1E3A8A;
+  --color-accent-600: #2451C6;
+  --color-accent-500: #2E5BE8;
+  --color-tint-50: #F2F5FC;
+  --color-tint-100: #EEF2FF;
+  --color-surface: #F7F8FC;
+  --color-band: #F1F4F9;
+  --color-ink: #0F1A38;
+  --color-slate-body: #4A5568;
+  --color-slate-muted: #6B778D;
+  --color-border-subtle: #E3E8F2;
+}
+
+:root {
+  --navy-primary: #0D1F52;
+  --navy-hover: #162D6E;
+  --accent-blue: #2451C6;
+  --surface-page: #F7F8FC;
+  --surface-band: #F1F4F9;
+  --surface-card: #FFFFFF;
+  --border-card: #E3E8F2;
+  --text-primary: #0F1A38;
+  --text-secondary: #4A5568;
+  --text-muted: #6B778D;
+}
+
+html {
+  font-family: var(--font-sans);
+  color: var(--text-primary);
+  background-color: var(--surface-page);
+  scroll-behavior: smooth;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus ring consistency for accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid #2451C6;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Print styles for e-ticket download/printing */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}
